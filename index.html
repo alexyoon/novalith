@@ -22,6 +22,7 @@
 .br{position:relative;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx);background:none;border:0;cursor:pointer;
   background:linear-gradient(var(--tx),var(--tx)) 0 0/8px 1px no-repeat,linear-gradient(var(--tx),var(--tx)) 0 0/1px 8px no-repeat,linear-gradient(var(--tx),var(--tx)) 100% 0/8px 1px no-repeat,linear-gradient(var(--tx),var(--tx)) 100% 0/1px 8px no-repeat,linear-gradient(var(--tx),var(--tx)) 0 100%/8px 1px no-repeat,linear-gradient(var(--tx),var(--tx)) 0 100%/1px 8px no-repeat,linear-gradient(var(--tx),var(--tx)) 100% 100%/8px 1px no-repeat,linear-gradient(var(--tx),var(--tx)) 100% 100%/1px 8px no-repeat;transition:.25s}
 .br:hover{background-color:var(--soft2)}
+html[lang=ko] .lbl,html[lang=ko] .br{letter-spacing:.04em}
 .br i{font-style:normal}
 /* mono home */
 .m-hero{position:relative;height:calc(100vh - 102px);min-height:600px;overflow:hidden;background:var(--bg)}
@@ -50,11 +51,12 @@
 .words .w.on{color:#121315}
 .words .wk{display:block;font-size:13px;color:var(--sub);letter-spacing:0;text-transform:none;font-weight:400;height:0;overflow:hidden;transition:height .4s}
 .words .w.on .wk{height:22px}
-.car{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:0;height:380px}
+.car{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:0;height:400px}
 .car .ci{position:absolute;top:50%;left:50%;width:240px;transform:translate(-50%,-50%);transition:all .6s cubic-bezier(.2,.7,.2,1);text-align:center;cursor:pointer}
 .car .ci .bx{height:300px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 18px;transition:.6s}
-.car .ci.on .bx{background:#E9EAEC;box-shadow:0 20px 50px rgba(0,0,0,.12)}
-.car .ci .t{font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.car .ci.on .bx{background:#E9EAEC;box-shadow:0 10px 26px rgba(0,0,0,.10)}
+.car .ci .t{font-size:13px;letter-spacing:.02em;text-transform:uppercase;word-break:keep-all;line-height:1.4}
+.car .ci:not(.on) .t{font-size:12px;color:var(--sub);max-width:160px}
 .car .ci svg{width:64px;height:64px}
 .car .ci .d{font-size:12.5px;color:var(--sub);opacity:0;transition:.4s;word-break:keep-all}
 .car .ci.on .d{opacity:1}
@@ -77,6 +79,15 @@
 .big h2{font-size:clamp(54px,11vw,170px);line-height:.88;font-weight:500;letter-spacing:-.05em;text-transform:uppercase}
 .big .bm{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
 .big .bm svg{width:clamp(70px,11vw,170px);height:auto;flex:none}
+.bz{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.bz-v{aspect-ratio:1/1;border-radius:6px;background:radial-gradient(circle at 50% 45%,#1f2126,#0b0c0e 70%);border:1px solid var(--line)}
+.bz-v svg{width:100%;height:100%}
+.bz-l{border-top:1px solid var(--line)}
+.bz-i{display:grid;grid-template-columns:44px 56px 1fr;gap:18px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
+.bz-ic{width:48px;height:48px;color:var(--tx)}
+.bz-ic svg{width:100%;height:100%}
+.bz-i h3{font-size:clamp(18px,1.7vw,24px);font-weight:500;letter-spacing:-.02em;margin-bottom:4px}
+.bz-i p{color:var(--sub);font-size:14.5px;word-break:keep-all}
 .m-reveal{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s}
 .m-reveal.in{opacity:1;transform:none}
 @media (max-width:900px){
@@ -88,6 +99,8 @@
   .acc .c:not(.on) .ic,.acc .c:not(.on) .ds{display:none}
   .team{grid-template-columns:1fr 1fr}
   .look{grid-template-columns:1fr}
+  .bz{grid-template-columns:1fr;gap:30px}
+  .bz-v{max-width:420px}
   .m-hero .meta{grid-template-columns:repeat(2,auto);gap:16px 30px}
   .m-hero .row{flex-direction:column}
   .m-hero .r{text-align:left}
@@ -96,7 +109,7 @@
   .steps.m-reveal{grid-template-columns:1fr!important;gap:14px!important}
   .car .ci{width:200px}
 }
-@media (max-width:560px){.team{grid-template-columns:repeat(3,1fr);gap:8px}.team .nm{flex-direction:column;font-size:10px;gap:2px}.m-hero canvas{opacity:.45}.msec{padding:80px 0}.car{height:340px}.car .ci .bx{height:260px}}
+@media (max-width:560px){.bz-i{grid-template-columns:30px 40px 1fr;gap:12px}.bz-ic{width:36px;height:36px}.team{grid-template-columns:repeat(3,1fr);gap:8px}.team .nm{flex-direction:column;font-size:10px;gap:2px}.m-hero canvas{opacity:.45}.msec{padding:80px 0}.car{height:340px}.car .ci .bx{height:260px}}
 .theme button{border:0;background:none;cursor:pointer;font-size:12px;font-weight:700;color:var(--sub);padding:4px 9px;border-radius:999px}
 .theme button.on{background:var(--grad);color:var(--btx)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -384,6 +397,16 @@ textarea.inp{min-height:110px;resize:vertical}
     </div>
   </section>
 
+  <section class="msec">
+    <div class="wrap">
+      <div class="mhead m-reveal"><div><div class="lbl">Our business</div><h2 class="up" data-h="bzT"></h2></div><p data-t="bizDesc"></p></div>
+      <div class="bz m-reveal">
+        <div class="bz-v" id="bzWafer"></div>
+        <div class="bz-l" id="bizList"></div>
+      </div>
+    </div>
+  </section>
+
   <section class="msec lt">
     <div class="wrap">
       <div class="mhead m-reveal"><div><div class="lbl">Our approach</div><h2 data-h="apT"></h2></div><div><p data-h="apD"></p><div style="margin-top:16px"><button class="br" onclick="go('about')"><span data-t="navAbout"></span> <i>→</i></button></div></div></div>
@@ -404,6 +427,13 @@ textarea.inp{min-height:110px;resize:vertical}
   </section>
 
   <section class="msec">
+    <div class="wrap">
+      <div class="mhead m-reveal"><div><div class="lbl">Recent work</div><h2 class="up" data-h="rwT"></h2></div><div style="text-align:right"><button class="br" onclick="go('projects')"><span data-t="viewAll"></span> <i>→</i></button></div></div>
+      <div class="pj-grid m-reveal" id="homePj"></div>
+    </div>
+  </section>
+
+  <section class="msec" style="padding-top:0">
     <div class="wrap">
       <div class="mhead m-reveal"><div><div class="lbl">People</div><h2 data-h="tmT"></h2></div><div style="text-align:right"><button class="br" onclick="go('careers')"><span data-t="ctaCareers"></span> <i>→</i></button></div></div>
       <div class="team m-reveal" id="team"></div>
@@ -503,7 +533,7 @@ textarea.inp{min-height:110px;resize:vertical}
 </div>
 </main>
 
-<section class="big"><div class="wrap m-reveal"><div class="lbl" style="margin-bottom:18px">Design &amp; Engineering</div><div class="bm"><h2 data-h="bigT"></h2><span id="bigMark"></span></div><div style="margin-top:26px"><button class="br" onclick="go('contact')"><span data-t="navContact"></span> <i>→</i></button></div></div></section>
+<section class="big"><div class="wrap m-reveal"><div class="lbl" style="margin-bottom:18px">Design &amp; Engineering</div><div class="bm"><h2 data-h="bigT"></h2><span id="bigMark"></span></div><p style="color:var(--sub);margin-top:22px;word-break:keep-all" data-h="bigK"></p><div style="margin-top:26px"><button class="br" onclick="go('contact')"><span data-t="navContact"></span> <i>→</i></button></div></div></section>
 <footer style="margin-top:0">
   <div class="wrap ft">
     <div><div class="logo"><span class="logo-svg"></span>NOVALITH</div><p data-c="address"></p><p>© 2026 NOVALITH Inc. (Demo)</p></div>
@@ -569,26 +599,26 @@ ko:{demoBar:'위시켓 공고용 맞춤 데모입니다. NOVALITH는 가상 브�
 heroEyebrow:'Semiconductor · Since 2021',ctaProjects:'프로젝트 보기',ctaCareers:'채용 공고 보기',mediaTag:'Main visual · 실제 사이트는 AI 영상으로 교체',
 bizTitle:'공정의 한 단계를 더 정확하게',bizDesc:'설계부터 공정 데이터 분석까지, 젊은 엔지니어들이 반도체 제조 현장의 문제를 함께 풉니다.',
 pjTitle:'함께하는 프로젝트',pjLead:'고객사와 함께 만들어 온 결과를 소개합니다.',viewAll:'전체 보기',all:'전체',
-joinTitle:'다음 공정을 함께 만들 동료를 찾습니다',joinDesc:'평균 31세, 수평적인 엔지니어 조직입니다.',
+joinTitle:'다음 공정을 함께 만들 동료를 찾습니다',joinDesc:'직급보다 근거로 이야기하는 엔지니어 조직입니다.',
 fName:'회사명',fFounded:'설립',fPeople:'구성원',fAvg:'평균 연령',histTitle:'걸어온 길',
 crTitle:'함께 성장할 동료를 찾습니다',crLead:'지금 열려 있는 공고를 확인하고 바로 지원하세요.',
 ctLead:'협업 제안, 견적 문의를 남겨 주시면 담당자가 회신드립니다.',lName:'이름',lCompany:'회사명',lEmail:'이메일',lMsg:'문의 내용',send:'문의 보내기',
 open:'모집 중',closed:'마감',apply:'지원하기',client:'고객사',period:'기간',field:'분야',dept:'부서',type:'고용 형태',loc:'근무지',
 duties:'주요 업무',reqs:'자격 요건',lPhone:'연락처',lResume:'이력서 파일',lIntro:'간단한 자기소개',submit:'지원서 제출',
 sent:'제출되었습니다. 관리자 페이지 > 지원 내역에서 확인할 수 있습니다.',ctSent:'문의가 접수되었습니다. 관리자 페이지 > 문의 내역에서 확인할 수 있습니다.',need:'이름과 이메일을 입력해 주세요.',
-cr1t:'젊은 팀',cr1d:'구성원 대부분이 20~30대 엔지니어입니다.',cr2t:'성장 지원',cr2d:'학회·교육비와 장비 실습 시간을 지원합니다.',cr3t:'유연 근무',cr3d:'코어타임 10~16시, 나머지는 자율입니다.'},
+cr1t:'수평적인 팀',cr1d:'직급보다 근거로 이야기하고, 누구나 의견을 냅니다.',cr2t:'성장 지원',cr2d:'학회·교육비와 장비 실습 시간을 지원합니다.',cr3t:'유연 근무',cr3d:'코어타임 10~16시, 나머지는 자율입니다.'},
 en:{demoBar:'Custom demo for a Wishket listing. NOVALITH is a fictional brand; image/video slots are code-generated graphics.',navHome:'Home',navAbout:'About Us',navProjects:'Projects',navCareers:'Careers',navContact:'Contact',admin:'Admin',
 heroEyebrow:'Semiconductor · Since 2021',ctaProjects:'View Projects',ctaCareers:'Open Positions',mediaTag:'Main visual · AI video on the live site',
 bizTitle:'Making every process step more precise',bizDesc:'From design to process data analytics, our young engineers solve real problems on the fab floor.',
 pjTitle:'Projects',pjLead:'Results we have built together with our partners.',viewAll:'View all',all:'All',
-joinTitle:'Join us in building the next process',joinDesc:'Average age 31, a flat engineering culture.',
+joinTitle:'Join us in building the next process',joinDesc:'An engineering team where evidence beats titles.',
 fName:'Company',fFounded:'Founded',fPeople:'Members',fAvg:'Average age',histTitle:'Our Journey',
 crTitle:'Grow with us',crLead:'Check the open positions and apply right away.',
 ctLead:'Leave a partnership or quote request and we will get back to you.',lName:'Name',lCompany:'Company',lEmail:'Email',lMsg:'Message',send:'Send',
 open:'Open',closed:'Closed',apply:'Apply',client:'Client',period:'Period',field:'Field',dept:'Team',type:'Type',loc:'Location',
 duties:'Responsibilities',reqs:'Requirements',lPhone:'Phone',lResume:'Resume file',lIntro:'Short introduction',submit:'Submit application',
 sent:'Submitted. You can check it in Admin > Applications.',ctSent:'Message received. Check it in Admin > Inquiries.',need:'Please enter your name and email.',
-cr1t:'Young team',cr1d:'Most members are engineers in their 20s and 30s.',cr2t:'Growth support',cr2d:'Conference, training and hands-on equipment time.',cr3t:'Flexible hours',cr3d:'Core time 10–16, the rest is up to you.'}
+cr1t:'Flat team',cr1d:'Evidence over titles, and everyone has a voice.',cr2t:'Growth support',cr2d:'Conference, training and hands-on equipment time.',cr3t:'Flexible hours',cr3d:'Core time 10–16, the rest is up to you.'}
 };
 
 /* ---------- editable content (admin) ---------- */
@@ -607,23 +637,24 @@ aboutBody2:'We look for answers in the cleanroom rather than the meeting room, a
 address:'000 Teheran-ro, Gangnam-gu, Seoul (demo address)'}
 };
 const HOME={
-ko:{wdT:'Precise process.<br>Meaningful yield.',wdD:'노광부터 장비 통신까지, 반도체 공정의 여덟 가지 영역에서 일합니다. 스크롤하면 하나씩 짚어 드립니다.',crT2:'The next engineer<br>could be you.',crD2:'어려운 질문을 피하지 않는 동료를 찾습니다. 지금 열린 공고 3개를 확인해 보세요.',hLbl:'Semiconductor process engineering',h1a:'Engineering<br>the process',h1b:'that shapes<br>every chip',apT:'Think precise.<br>Build for the fab.',apD:'좋은 공정은 좋은 질문에서 시작합니다. 우리는 설계·제어·데이터·현장을 하나로 묶어, 클린룸에서 실제로 작동하는 답을 만듭니다.',
- pjT:'Ideas become processes.<br>Processes open possibilities.',tmT:'People behind<br>the process.',stT:'Bring your next<br>node closer.',lkT:'A closer look<br>at the cleanroom.',lkD:'노후 장비의 제어부를 교체하고 새 소프트웨어를 올려 장비 수명을 5년 늘린 현장 기록입니다.',lkB:'프로젝트 보기',bigT:'Shape the<br>next node.',
- acc:[['Question<br>the process','공정의 병목을 데이터로 먼저 묻습니다. 무엇이 수율을 떨어뜨리는지부터 찾습니다.','globe'],['Connect<br>the tools','노광·식각 장비와 공장 시스템을 SECS/GEM으로 하나처럼 연결합니다.','diamond'],['Engineer<br>for the fab','도면이 아니라 클린룸에서 돌아가는 제어 소프트웨어를 만듭니다.','cube'],['Learn,<br>then go further','셋업 후에도 데이터를 보며 다음 개선을 제안합니다.','ring']],
+ko:{bzT:'Three ways<br>we move the fab.',rwT:'Recent<br>projects.',wdT:'Eight areas.<br>One process.',wdD:'노광 장비 제어부터 장비 통신 연동까지, 반도체 공정의 여덟 가지 영역에서 일합니다.',crT2:'Build the next fab<br>with us.',crD2:'어려운 문제를 즐기는 엔지니어를 찾습니다. 지금 열린 공고 3개를 확인해 보세요.',hLbl:'Semiconductor process engineering',h1a:'Engineering<br>the process',h1b:'behind<br>every chip',apT:'Measure twice.<br>Etch once.',apD:'좋은 공정은 좋은 질문에서 시작합니다. 우리는 설계·제어·데이터·현장을 하나로 묶어, 클린룸에서 실제로 작동하는 답을 만듭니다.',
+ pjT:'From the fab floor<br>to measurable results.',tmT:'The engineers<br>in the cleanroom.',stT:'How a project<br>moves forward.',lkT:'Inside a<br>tool retrofit.',lkD:'노후 장비의 제어부를 교체하고 새 소프트웨어를 올려 장비 수명을 5년 늘린 현장 기록입니다.',lkB:'프로젝트 보기',bigT:'Every<br>nanometer<br>counts.',bigK:'나노미터 하나까지 정확하게. 그 정확함이 다음 칩을 만듭니다.',
+ acc:[['Read<br>the data','공정의 병목을 데이터로 먼저 묻습니다. 무엇이 수율을 떨어뜨리는지부터 찾습니다.','globe'],['Link<br>every tool','노광·식각 장비와 공장 시스템을 SECS/GEM으로 하나처럼 연결합니다.','diamond'],['Write<br>the control','도면이 아니라 클린룸에서 돌아가는 제어 소프트웨어를 만듭니다.','cube'],['Measure,<br>then refine','셋업 후에도 데이터를 보며 다음 개선을 제안합니다.','ring']],
  words:[['Lithography control','노광 장비 제어'],['Etch analytics','식각 공정 분석'],['Process data','공정 데이터 플랫폼'],['Defect inspection','웨이퍼 결함 검사'],['Overlay correction','오버레이 보정'],['Tool retrofit','노후 장비 개조'],['Line setup','신규 라인 셋업'],['SECS/GEM integration','장비 통신 연동']],
  team:[['Jiwon Han','CEO · Process'],['Minho Seo','CTO · Control SW'],['Yuna Park','Head of Data']],
- steps:[['Clarity before complexity.','먼저 현장의 문제와 데이터를 같이 봅니다. 무엇을 바꿔야 수율이 오르는지 합의하고 시작합니다.'],['Connected from the start.','장비, 소프트웨어, 데이터를 처음부터 하나의 구조로 설계해 나중에 다시 만들지 않습니다.'],['Built to keep evolving.','납품 후에도 데이터를 보며 다음 개선을 함께 제안합니다.']]},
-en:{wdT:'Precise process.<br>Meaningful yield.',wdD:'From lithography to tool communication, we work across eight areas of the fab.',crT2:'The next engineer<br>could be you.',crD2:'We are looking for teammates who make room for the difficult questions. Three positions are open now.',hLbl:'Semiconductor process engineering',h1a:'Engineering<br>the process',h1b:'that shapes<br>every chip',apT:'Think precise.<br>Build for the fab.',apD:'Great processes start with better questions. We connect design, control, data and the fab floor to build answers that actually run in the cleanroom.',
- pjT:'Ideas become processes.<br>Processes open possibilities.',tmT:'People behind<br>the process.',stT:'Bring your next<br>node closer.',lkT:'A closer look<br>at the cleanroom.',lkD:'Field notes from replacing a legacy controller and extending tool life by five years.',lkB:'View project',bigT:'Shape the<br>next node.',
- acc:[['Question<br>the process','We question bottlenecks with data first, starting with what drives yield down.','globe'],['Connect<br>the tools','Litho and etch tools linked to fab systems through SECS/GEM.','diamond'],['Engineer<br>for the fab','Control software that runs in the cleanroom, not just on paper.','cube'],['Learn,<br>then go further','After setup we keep reading the data and propose the next step.','ring']],
+ steps:[['Start with the data.','먼저 현장의 문제와 데이터를 같이 봅니다. 무엇을 바꿔야 수율이 오르는지 합의하고 시작합니다.'],['Design it as one system.','장비, 소프트웨어, 데이터를 처음부터 하나의 구조로 설계해 나중에 다시 만들지 않습니다.'],['Keep improving after launch.','납품 후에도 데이터를 보며 다음 개선을 함께 제안합니다.']]},
+en:{bzT:'Three ways<br>we move the fab.',rwT:'Recent<br>projects.',wdT:'Eight areas.<br>One process.',wdD:'From lithography to tool communication, we work across eight areas of the fab.',crT2:'Build the next fab<br>with us.',crD2:'We are looking for engineers who enjoy hard problems. Three positions are open now.',hLbl:'Semiconductor process engineering',h1a:'Engineering<br>the process',h1b:'behind<br>every chip',apT:'Measure twice.<br>Etch once.',apD:'Great processes start with better questions. We connect design, control, data and the fab floor to build answers that actually run in the cleanroom.',
+ pjT:'From the fab floor<br>to measurable results.',tmT:'The engineers<br>in the cleanroom.',stT:'How a project<br>moves forward.',lkT:'Inside a<br>tool retrofit.',lkD:'Field notes from replacing a legacy controller and extending tool life by five years.',lkB:'View project',bigT:'Every<br>nanometer<br>counts.',bigK:'Precision down to the nanometer is what builds the next chip.',
+ acc:[['Read<br>the data','We question bottlenecks with data first, starting with what drives yield down.','globe'],['Link<br>every tool','Litho and etch tools linked to fab systems through SECS/GEM.','diamond'],['Write<br>the control','Control software that runs in the cleanroom, not just on paper.','cube'],['Measure,<br>then refine','After setup we keep reading the data and propose the next step.','ring']],
  words:[['Lithography control',''],['Etch analytics',''],['Process data',''],['Defect inspection',''],['Overlay correction',''],['Tool retrofit',''],['Line setup',''],['SECS/GEM integration','']],
  team:[['Jiwon Han','CEO · Process'],['Minho Seo','CTO · Control SW'],['Yuna Park','Head of Data']],
- steps:[['Clarity before complexity.','We look at the problem and the data together and agree on what moves yield before we start.'],['Connected from the start.','Tools, software and data are designed as one structure from day one.'],['Built to keep evolving.','After delivery we keep proposing the next improvement from the data.']]}};
-const CAR_IC=['bars','ring','slab','dots','diamond','wafer'];
+ steps:[['Start with the data.','We look at the problem and the data together and agree on what moves yield before we start.'],['Design it as one system.','Tools, software and data are designed as one structure from day one.'],['Keep improving after launch.','After delivery we keep proposing the next improvement from the data.']]}};
+const PJ_IC={1:'layers',2:'chart',3:'slab',4:'defect',5:'cross',6:'line'};const CAT_IC={litho:'layers',data:'chart',equip:'slab'};
+function pjIcon(p){return icon(PJ_IC[p.id]||CAT_IC[p.cat])}
 let CARI=2;
 function carMove(d){CARI=(CARI+d+PJ.length)%PJ.length;renderCar()}
 function renderCar(){const n=PJ.length;$('#car').innerHTML=PJ.map((p,i)=>{let o=i-CARI;if(o>n/2)o-=n;if(o<-n/2)o+=n;const on=o===0,vis=Math.abs(o)<=2;
-  return `<div class="ci ${on?'on':''}" style="transform:translate(calc(-50% + ${o*(innerWidth<700?150:230)}px),-50%) scale(${on?1:.82});opacity:${vis?(on?1:.6):0};z-index:${5-Math.abs(o)}" onclick="${on?`pjModal(${p.id})`:`carMove(${o})`}"><div class="bx"><span class="t">${on?p[LANG].t:CATS[p.cat][LANG]}</span>${icon(CAR_IC[i%CAR_IC.length])}<span class="d">${p[LANG].d}</span>${on?`<span class="br" style="font-size:10px;padding:6px 10px">${LANG==='ko'?'자세히':'Details'}</span>`:'<span></span>'}</div></div>`}).join('');$('#carIdx').textContent=String(CARI+1).padStart(2,'0')+' / '+String(n).padStart(2,'0')}
+  return `<div class="ci ${on?'on':''}" style="transform:translate(calc(-50% + ${o*(innerWidth<700?150:230)}px),-50%) scale(${on?1:.82});opacity:${vis?(on?1:.6):0};z-index:${5-Math.abs(o)}" onclick="${on?`pjModal(${p.id})`:`carMove(${o})`}"><div class="bx"><span class="t">${on?p[LANG].t:`<small style="display:block;font-size:10.5px;color:var(--sub);margin-bottom:4px">${CATS[p.cat][LANG]}</small>${p[LANG].t}`}</span>${pjIcon(p)}<span class="d">${p[LANG].d}</span>${on?`<span class="br" style="font-size:10px;padding:6px 10px">${LANG==='ko'?'자세히':'Details'}</span>`:'<span></span>'}</div></div>`}).join('');$('#carIdx').textContent=String(CARI+1).padStart(2,'0')+' / '+String(n).padStart(2,'0')}
 function wordScroll(){const ws=$$('#words .w');if(!ws.length)return;const c=innerHeight/2;let best=0,bd=1e9;ws.forEach((w,i)=>{const r=w.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-c);if(d<bd){bd=d;best=i}});ws.forEach((w,i)=>w.classList.toggle('on',i===best))}
 addEventListener('scroll',wordScroll,{passive:true});
 const BIZ={ko:[['공정 장비 제어 SW','노광·식각 장비의 레시피 관리와 실시간 제어 소프트웨어를 개발합니다.'],['공정 데이터 분석','센서·계측 데이터를 모아 수율에 영향을 주는 원인을 찾아냅니다.'],['장비 개조·셋업','기존 장비의 성능 개선과 신규 라인 셋업을 함께 수행합니다.']],
@@ -672,8 +703,8 @@ function pjArt(seed,cat){
 }
 function waferArt(){
   let dies='';
-  for(let i=-9;i<=9;i++)for(let j=-9;j<=9;j++){ if(i*i+j*j<=78){const hue=170+((i+j+18)*6);dies+=`<rect x="${200+i*18-8}" y="${200+j*18-8}" width="16" height="16" rx="2" fill="hsl(${hue},85%,${48+((i*j)%5)*4}%)" opacity="${(.25+((i*7+j*3+40)%10)/16).toFixed(2)}"/>`;} }
-  return `<svg viewBox="0 0 400 400"><defs><radialGradient id="wg"><stop offset="0" stop-color="#ffffff" stop-opacity=".18"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="172" fill="#0b1024" stroke="rgba(255,255,255,.25)" stroke-width="2"/>${dies}<circle cx="200" cy="200" r="172" fill="url(#wg)"/><rect x="186" y="366" width="28" height="8" rx="2" fill="#070A14"/><g style="transform-origin:200px 200px;animation:spin 30s linear infinite"><circle cx="200" cy="200" r="186" fill="none" stroke="url(#lg)" stroke-width="1.5" stroke-dasharray="4 10"/></g><style>@keyframes spin{to{transform:rotate(360deg)}}</style></svg>`;
+  for(let i=-9;i<=9;i++)for(let j=-9;j<=9;j++){ if(i*i+j*j<=78){const l=55+((i*7+j*3+40)%10)*3;dies+=`<rect x="${200+i*18-8}" y="${200+j*18-8}" width="16" height="16" rx="1.5" fill="hsl(220,4%,${l}%)" opacity="${(.12+((i*5+j*11+60)%10)/22).toFixed(2)}"/>`;} }
+  return `<svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="172" fill="#0d0e10" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/>${dies}<rect x="186" y="366" width="28" height="7" rx="2" fill="#0b0c0e"/><g style="transform-origin:200px 200px;animation:spin 40s linear infinite"><circle cx="200" cy="200" r="188" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1" stroke-dasharray="2 9"/></g><style>@keyframes spin{to{transform:rotate(360deg)}}</style></svg>`;
 }
 const ICONS=['<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--c1)" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>','<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--c2)" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>','<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--c3)" stroke-width="1.8"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.8-.7-.7-2.8z"/></svg>'];
 
@@ -699,6 +730,11 @@ function icon(k){const s='fill="none" stroke="currentColor" stroke-width="1.2"';
  bars:`<svg viewBox="0 0 64 64" ${s}><path d="M14 22v20M22 14v36M30 18v28M38 10v44M46 18v28M54 24v16"/></svg>`,
  wafer:`<svg viewBox="0 0 64 64" ${s}><circle cx="32" cy="32" r="26"/><path d="M14 22h36M10 32h44M14 42h36M22 10v44M32 6v52M42 10v44"/><path d="M28 58h8" stroke-width="3"/></svg>`,
  dots:`<svg viewBox="0 0 64 64" fill="currentColor"><circle cx="22" cy="22" r="7"/><circle cx="42" cy="22" r="7"/><circle cx="22" cy="42" r="7"/><circle cx="42" cy="42" r="7"/></svg>`,
+ layers:`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M32 10l24 12-24 12L8 22z"/><path d="M8 32l24 12 24-12M8 42l24 12 24-12"/></svg>`,
+ chart:`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 8v48h48"/><path d="M16 44l10-12 9 7 15-20"/><circle cx="50" cy="19" r="2.5" fill="currentColor"/><path d="M16 50h4M26 50h4M36 50h4M46 50h4"/></svg>`,
+ cross:`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="14" y="14" width="36" height="36"/><rect x="20" y="20" width="28" height="28" stroke-dasharray="3 3"/><path d="M32 4v16M32 44v16M4 32h16M44 32h16"/><circle cx="32" cy="32" r="4"/></svg>`,
+ defect:`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="32" cy="32" r="26"/><path d="M14 22h36M10 32h44M14 42h36M22 10v44M32 6v52M42 10v44"/><rect x="33" y="23" width="8" height="8" fill="currentColor"/><circle cx="37" cy="27" r="9" stroke-width="1.6"/></svg>`,
+ line:`<svg viewBox="0 0 64 64" fill="currentColor"><rect x="6" y="26" width="12" height="22"/><rect x="26" y="20" width="12" height="28"/><rect x="46" y="26" width="12" height="22"/><rect x="4" y="50" width="56" height="3"/><path d="M18 36h8M38 36h8" stroke="currentColor" stroke-width="2"/></svg>`,
  slab:`<svg viewBox="0 0 64 64" fill="currentColor"><path d="M14 50V22l12-8v28zM28 46V18l12-8v28zM42 42V14l10-6v28z"/></svg>`}[k]}
 function person(i){const g=['#3a3c41','#2e3034','#45474c'][i%3];return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="pg${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2d31"/><stop offset="1" stop-color="#101113"/></linearGradient></defs><rect width="400" height="500" fill="url(#pg${i})"/><rect x="${260-i*30}" y="0" width="40" height="500" fill="#fff" opacity=".04"/><ellipse cx="200" cy="200" rx="${72+i*4}" ry="${88+i*3}" fill="${g}"/><path d="M60 500c10-120 70-170 140-170s130 50 140 170z" fill="${g}"/><ellipse cx="200" cy="200" rx="${72+i*4}" ry="${88+i*3}" fill="none" stroke="#fff" stroke-opacity=".06"/></svg>`}
 function equipArt(){let fins='';for(let i=0;i<16;i++)fins+=`<rect x="${120+i*11}" y="150" width="6" height="130" fill="#9a9da3" opacity="${.35+(i%3)*.15}"/>`;
@@ -720,6 +756,9 @@ function render(){
   renderCar();
   $('#team').innerHTML=HM.team.map((m,i)=>`<div class="p" onclick="go('careers')"><div class="ph">${person(i)}</div><div class="nm"><span>${m[0]}</span><span style="color:var(--sub)">${m[1]}</span></div></div>`).join('');
   $('#steps').innerHTML=HM.steps.map((st,i)=>`<div class="s"><span class="lbl">0${i+1}</span><h3>${st[0]}</h3><p>${st[1]}</p></div>`).join('');
+  $('#bizList').innerHTML=BIZ[LANG].map((b,i)=>`<div class="bz-i"><span class="lbl">0${i+1}</span><div class="bz-ic">${icon(['slab','chart','cube'][i])}</div><div><h3>${b[0]}</h3><p>${b[1]}</p></div></div>`).join('');
+  $('#bzWafer').innerHTML=waferArt();
+  $('#homePj').innerHTML=PJ.slice(0,3).map(pjCard).join('');
   $('#lookImg').innerHTML=equipArt();$('#bigMark').innerHTML=MARK;
   $('#values').innerHTML=VALUES[LANG].map(v=>`<div class="reveal"><b class="grad">${v[0]}</b><p>${v[1]}</p></div>`).join('');
   $('#timeline').innerHTML=HIST[LANG].map(h=>`<div class="y reveal"><b>${h[0]}</b><p>${h[1]}</p></div>`).join('');
