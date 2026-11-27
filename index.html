@@ -36,6 +36,23 @@ html:not([data-theme=mono]) .theme button.on{background:var(--grad);color:var(--
 .m-hero{--bg:#0E0F11;--tx:#E8E9EB;--sub:#8B8E95;--line:rgba(255,255,255,.10);--soft2:rgba(255,255,255,.11);background:#0E0F11;color:#E8E9EB}
 html:not([data-theme=mono]) .m-hero h1[data-h=h1b]{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#E8E9EB}
 html:not([data-theme=mono]) .m-hero .lbl{color:#8B8E95}
+/* stronger color for non-mono themes (below hero) */
+html:not([data-theme=mono]) main .msec .mhead h2,html:not([data-theme=mono]) main h2.up,html:not([data-theme=mono]) .sub-hero h1{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme=neon] main .msec,html[data-theme=blue] main .msec{background-image:radial-gradient(ellipse 60% 50% at 90% 10%,color-mix(in srgb,var(--c2) 22%,transparent),transparent 70%),radial-gradient(ellipse 50% 45% at 5% 95%,color-mix(in srgb,var(--c1) 14%,transparent),transparent 70%)}
+html:not([data-theme=mono]) .br{background-image:linear-gradient(var(--c1),var(--c1)),linear-gradient(var(--c1),var(--c1)),linear-gradient(var(--c2),var(--c2)),linear-gradient(var(--c2),var(--c2)),linear-gradient(var(--c1),var(--c1)),linear-gradient(var(--c1),var(--c1)),linear-gradient(var(--c2),var(--c2)),linear-gradient(var(--c2),var(--c2))}
+html:not([data-theme=mono]) .m-hero .br{background-image:linear-gradient(#E8E9EB,#E8E9EB),linear-gradient(#E8E9EB,#E8E9EB),linear-gradient(#E8E9EB,#E8E9EB),linear-gradient(#E8E9EB,#E8E9EB),linear-gradient(#E8E9EB,#E8E9EB),linear-gradient(#E8E9EB,#E8E9EB),linear-gradient(#E8E9EB,#E8E9EB),linear-gradient(#E8E9EB,#E8E9EB)}
+html:not([data-theme=mono]) .bz-v{background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--c2) 35%,#0b0f22),#070a14 72%);border-color:color-mix(in srgb,var(--c2) 40%,transparent);box-shadow:0 0 60px color-mix(in srgb,var(--c2) 25%,transparent)}
+html[data-theme=light] .bz-v{background:radial-gradient(circle at 50% 45%,#1d3a7a,#0b1633 72%)}
+html:not([data-theme=mono]) .bz-i:hover h3{color:var(--c1)}
+html:not([data-theme=mono]) .acc .c.on{box-shadow:0 0 0 1px color-mix(in srgb,var(--c1) 50%,transparent),0 20px 50px color-mix(in srgb,var(--c2) 30%,transparent)}
+html:not([data-theme=mono]) .acc .c.on .ic{color:var(--c1)}
+html:not([data-theme=mono]) .car .ci.on .bx{box-shadow:0 0 0 1px color-mix(in srgb,var(--c1) 45%,transparent),0 18px 50px color-mix(in srgb,var(--c2) 35%,transparent)}
+html:not([data-theme=mono]) .pj:hover{border-color:var(--c1)}
+html:not([data-theme=mono]) .pj .tag{color:var(--c1)}
+html:not([data-theme=mono]) .steps .s .lbl{color:var(--c1)}
+html:not([data-theme=mono]) .team .ph{box-shadow:inset 0 -80px 80px -40px color-mix(in srgb,var(--c2) 35%,transparent)}
+html:not([data-theme=mono]) .big{background:radial-gradient(ellipse 70% 60% at 80% 60%,color-mix(in srgb,var(--c2) 25%,transparent),transparent 70%)}
+
 .lt{--tx:#121315;--sub:#5A5D63;--line:rgba(0,0,0,.13);--card:#C9CBCE;--soft:rgba(0,0,0,.05);--soft2:rgba(0,0,0,.09);background:var(--lt);color:var(--tx)}
 .lbl{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}
 .up{text-transform:uppercase;letter-spacing:-.02em;font-weight:500}
@@ -102,7 +119,8 @@ html[lang=ko] .lbl,html[lang=ko] .br{letter-spacing:.04em}
 .bz{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
 .bz-v{aspect-ratio:1/1;border-radius:6px;background:radial-gradient(circle at 50% 45%,#1f2126,#0b0c0e 70%);border:1px solid var(--line)}
 .bz-v svg{width:100%;height:100%}
-.bz-l{border-top:1px solid var(--line)}
+.bz-l{border-top:1px solid var(--line);min-width:0}
+.bz-i>div{min-width:0}
 .bz-i{display:grid;grid-template-columns:44px 56px 1fr;gap:18px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
 .bz-ic{width:48px;height:48px;color:var(--tx)}
 .bz-ic svg{width:100%;height:100%}
@@ -719,13 +737,13 @@ const MARK=`<svg viewBox="0 0 120 100"><path d="M8 96L46 4h18L26 96z" fill="#BFC
 function pjArt(seed,cat){
   let s=seed*9301+49297; const R=()=>((s=(s*9301+49297)%233280)/233280);
   let cells='';
-  for(let i=0;i<9;i++)for(let j=0;j<6;j++){ if(R()<.45){cells+=`<rect x="${30+i*36}" y="${18+j*30}" width="30" height="24" rx="2" fill="#fff" opacity="${(.05+R()*.35).toFixed(2)}"/>`;} }
-  let lines=''; for(let k=0;k<6;k++){const y=20+R()*190;lines+=`<path d="M0 ${y} H${120+R()*100} l20 20 H400" stroke="#fff" stroke-width=".8" fill="none" opacity=".25"/>`;}
-  return `<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="g${seed}" cx="${30+R()*40}%" cy="40%" r="80%"><stop offset="0" stop-color="#2a2c31"/><stop offset="1" stop-color="#0b0c0e"/></radialGradient></defs><rect width="400" height="250" fill="url(#g${seed})"/>${lines}${cells}</svg>`;
+  for(let i=0;i<9;i++)for(let j=0;j<6;j++){ if(R()<.45){const col=TH==='mono'?'#fff':`hsl(${(TH==='neon'?CATS[cat].h[0]:205)+R()*40},90%,60%)`;cells+=`<rect x="${30+i*36}" y="${18+j*30}" width="30" height="24" rx="2" fill="${col}" opacity="${(TH==='mono'?.05+R()*.35:.2+R()*.6).toFixed(2)}"/>`;} }
+  let lines=''; for(let k=0;k<6;k++){const y=20+R()*190;lines+=`<path d="M0 ${y} H${120+R()*100} l20 20 H400" stroke="${TH==='mono'?'#fff':(TH==='neon'?'hsl('+CATS[cat].h[1]+',90%,70%)':'#8FB4FF')}" stroke-width=".8" fill="none" opacity="${TH==='mono'?.25:.55}"/>`;}
+  return `<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="g${seed}" cx="${30+R()*40}%" cy="40%" r="80%"><stop offset="0" stop-color="${TH==='mono'?'#2a2c31':TH==='neon'?'hsl('+CATS[cat].h[1]+',70%,26%)':'#1b3570'}"/><stop offset="1" stop-color="${TH==='mono'?'#0b0c0e':'#070A14'}"/></radialGradient></defs><rect width="400" height="250" fill="url(#g${seed})"/>${lines}${cells}</svg>`;
 }
 function waferArt(){
   let dies='';
-  for(let i=-9;i<=9;i++)for(let j=-9;j<=9;j++){ if(i*i+j*j<=78){const l=55+((i*7+j*3+40)%10)*3;dies+=`<rect x="${200+i*18-8}" y="${200+j*18-8}" width="16" height="16" rx="1.5" fill="hsl(220,4%,${l}%)" opacity="${(.12+((i*5+j*11+60)%10)/22).toFixed(2)}"/>`;} }
+  for(let i=-9;i<=9;i++)for(let j=-9;j<=9;j++){ if(i*i+j*j<=78){const l=55+((i*7+j*3+40)%10)*3;const hue=TH==='neon'?170+((i+j+18)*6):TH==='blue'?190+((i+j+18)*2):TH==='light'?205+((i+j+18)*1.5):220;const sat=TH==='mono'?4:85;dies+=`<rect x="${200+i*18-8}" y="${200+j*18-8}" width="16" height="16" rx="1.5" fill="hsl(${hue},${sat}%,${TH==='mono'?l:l-5}%)" opacity="${(.12+((i*5+j*11+60)%10)/22).toFixed(2)}"/>`;} }
   return `<svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="172" fill="#0d0e10" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/>${dies}<rect x="186" y="366" width="28" height="7" rx="2" fill="#0b0c0e"/><g style="transform-origin:200px 200px;animation:spin 40s linear infinite"><circle cx="200" cy="200" r="188" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1" stroke-dasharray="2 9"/></g><style>@keyframes spin{to{transform:rotate(360deg)}}</style></svg>`;
 }
 const ICONS=['<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--c1)" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>','<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--c2)" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>','<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--c3)" stroke-width="1.8"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.8-.7-.7-2.8z"/></svg>'];
@@ -868,7 +886,7 @@ function delJob(id){if(!confirm('이 공고를 삭제할까요?'))return;JOBS=JO
 function resetDemo(){if(!confirm('데모 데이터를 처음 상태로 되돌릴까요?'))return;C=JSON.parse(JSON.stringify(DEF_CONTENT));PJ=JSON.parse(JSON.stringify(DEF_PROJECTS));JOBS=JSON.parse(JSON.stringify(DEF_JOBS));APPS=JSON.parse(JSON.stringify(DEF_APPS));INQ=[];['content','projects','jobs','apps','inq'].forEach(k=>store.set(k,{content:C,projects:PJ,jobs:JOBS,apps:APPS,inq:INQ}[k]));admTab('dash');toast('초기화했습니다.')}
 
 /* ---------- init ---------- */
-setTheme(TH);document.querySelectorAll('.theme button').forEach(b=>b.addEventListener('click',()=>{setTheme(b.dataset.th);toast({mono:'아래 섹션도 모노톤',neon:'아래 섹션 · 네온 컬러 (기본)',blue:'아래 섹션 · 블루 컬러',light:'아래 섹션 · 밝은 화이트'}[b.dataset.th])}));
+setTheme(TH);document.querySelectorAll('.theme button').forEach(b=>b.addEventListener('click',()=>{setTheme(b.dataset.th);render();toast({mono:'아래 섹션도 모노톤',neon:'아래 섹션 · 네온 컬러 (기본)',blue:'아래 섹션 · 블루 컬러',light:'아래 섹션 · 밝은 화이트'}[b.dataset.th])}));
 render();hero();
 function route(){const h=location.hash.slice(1);
   if(h==='admin'){if($('#admin').style.display!=='block')openAdmin();return}
